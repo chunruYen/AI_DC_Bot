@@ -1,0 +1,19 @@
+# 機密
+.env
+
+# 資料庫（使用者自動生成）
+*.db
+
+# Python
+__pycache__/
+*.pyc
+
+# Log
+*.log
+
+# macOS
+.DS_Store
+
+# 編輯器
+.vscode/
+.idea/

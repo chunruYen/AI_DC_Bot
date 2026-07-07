@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN"
+  "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+
+    <!-- 唯一識別名稱 -->
+    <key>Label</key>
+    <string>com.dcbot.bot</string>
+
+    <!-- 執行的指令 -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/bin/bash</string>
+        <string>/Users/dcbot/start_bot.sh</string>
+    </array>
+
+    <!-- 登入後自動啟動 -->
+    <key>RunAtLoad</key>
+    <true/>
+
+    <!-- sleep/wake 由 sleepwatcher 控制，不自動重啟 -->
+    <key>KeepAlive</key>
+    <false/>
+
+    <!-- log 輸出 -->
+    <key>StandardOutPath</key>
+    <string>/Users/dcbot/bot.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/dcbot/bot.error.log</string>
+
+    <!-- 環境變數：確保 PATH 正確 -->
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/Users/miniconda3/envs/dcbot/bin:/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+
+</dict>
+</plist>
