@@ -1,6 +1,9 @@
 # 🇯🇵 DCBot — AI 日語教學 Discord Bot
 
-每天自動抓取 NHK 新聞，透過 Gemini AI 生成 N1 等級日語教材，以 JoJo 布加拉提老師的角色推送到 Discord 頻道。支援 @mention 即時問答。
+Local-first、Event-driven 的 AI 學習 Agent，透過自動化工作流程，在不需要雲端常駐服務的情況下，提供每日 AI 輔助日語學習體驗。
+
+## Event-driven Agent Lifecycle
+此 Agnet 並非全天候運行，而是被設計為一個本地 AI 代理：它在電腦首次喚醒後自動啟動，執行預定的學習任務，並在系統進入睡眠模式時關閉。這種設計最大限度地減少了閒置資源消耗，也確保了日常學習體驗不會中斷。
 
 ## 功能
 
@@ -10,6 +13,29 @@
 - **斷線重試**：網路未就緒時自動重試連線（最多 10 次）
 
 ## 架構
+
+```
+PC Wake Event
+        │
+        ▼
+ Launch Discord Bot
+        │
+        ▼
+ Fetch NHK News
+        │
+        ▼
+ Gemini
+        │
+        ▼
+ Discord Push
+
+──────────────
+
+PC Sleep
+        │
+        ▼
+ Shutdown Bot
+```
 
 ```
 bot.py              ← 主程式
